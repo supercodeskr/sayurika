@@ -119,6 +119,14 @@ nav b{position:absolute;top:0;left:54%;min-width:18px;height:18px;border-radius:
 .sp-dots i{width:10px;height:10px;border-radius:50%;background:#fff;animation:bob .8s ease-in-out infinite}
 .sp-dots i:nth-child(2){animation-delay:.15s}.sp-dots i:nth-child(3){animation-delay:.3s}
 .veil.still,.veil.still .sheet{animation:none}
+/* GPS map */
+.map iframe{width:100%;height:190px;border:0;border-radius:14px;margin:10px 0 8px;display:block;background:var(--line)}
+/* Voice */
+.play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--pink);color:#fff;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.play svg,.vb svg{fill:currentColor}
+.recon{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+.vb{min-height:40px;min-width:48px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#d6336c;display:inline-grid;place-items:center;margin:2px 6px 4px 0;vertical-align:middle}
 /* Larger text pass */
 body{font-size:18px}h2{font-size:20px}.seg button,.btn,#toast,.coin,.hero small{font-size:16px}.chips span,.grow small,.muted,.link{font-size:15px}.pill,.note{font-size:14px}.bub small{font-size:13px}nav button{font-size:13.5px}.users .btn{font-size:18px}.btn{min-height:44px}
 /* Notice board */
@@ -148,7 +156,7 @@ button.card{width:100%;text-align:left;font:inherit;color:inherit}
 <div id="toast" role="status"></div>
 <div id="splash"></div>
 <script>
-const I={home:"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",gift:"M4 11h16v10H4zM2 7h20v4H2zM12 7v14M12 7c-2-4-7-3-5 0M12 7c2-4 7-3 5 0",chat:"M4 5h16v11H9l-5 4z",pin:"M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",check:"M5 12l5 5 9-10",users:"M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 11a3 3 0 1 0 0-6M17 14c2.8.3 5 2.6 5 6",book:"M5 4h14v16H7a2 2 0 0 1-2-2zM9 8h6M9 12h6",pencil:"M4 20l1-5L16 4l4 4L9 19z",bed:"M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5",heart:"M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z",cam:"M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",flame:"M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z",plus:"M12 5v14M5 12h14",star:"M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z",video:"M3 7h12v10H3zM15 10l6-3v10l-6-3z",cash:"M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",school:"M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5",x:"M6 6l12 12M18 6L6 18"};
+const I={home:"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",gift:"M4 11h16v10H4zM2 7h20v4H2zM12 7v14M12 7c-2-4-7-3-5 0M12 7c2-4 7-3 5 0",chat:"M4 5h16v11H9l-5 4z",pin:"M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",check:"M5 12l5 5 9-10",users:"M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 11a3 3 0 1 0 0-6M17 14c2.8.3 5 2.6 5 6",book:"M5 4h14v16H7a2 2 0 0 1-2-2zM9 8h6M9 12h6",pencil:"M4 20l1-5L16 4l4 4L9 19z",mic:"M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3",play:"M8 5l11 7-11 7z",stop:"M7 7h10v10H7z",bed:"M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5",heart:"M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z",cam:"M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",flame:"M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z",plus:"M12 5v14M5 12h14",star:"M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z",video:"M3 7h12v10H3zM15 10l6-3v10l-6-3z",cash:"M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",school:"M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5",x:"M6 6l12 12M18 6L6 18"};
 const ic=(n,s)=>`<svg viewBox="0 0 24 24" width="${s||22}" height="${s||22}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`;
 const T={girls:["Girls","छोरी","こども"],dad:["Dad","बुबा","パパ"],home:["Tasks","काम","タスク"],shop:["Rewards","पुरस्कार","ごほうび"],msg:["Messages","सन्देश","メッセージ"],me:["Me","म","わたし"],appr:["Approve","स्वीकृति","承認"],kids:["Girls","छोरीहरू","こども"],
 hello:["Hello","नमस्ते","こんにちは"],coins:["coins","coin","コイン"],streak:["day streak","दिन लगातार","日連続"],level:["Level","Level","レベル"],today:["Today's tasks","आजका कामहरू","今日のタスク"],
@@ -161,6 +169,8 @@ last:["Last check-in","पछिल्लो check-in","最後のチェックイ
 addTask:["Add a task","नयाँ काम थप्ने","タスクを追加"],taskName:["Task name","कामको नाम","タスク名"],add:["Add","थप्ने","追加"],added:["Task added for both girls","दुवै छोरीलाई काम थपियो","タスクを追加しました"],claims:["Rewards to give","दिनुपर्ने पुरस्कार","わたすごほうび"],list:["Reward shop","Reward shop","ごほうびリスト"],
 write:["Write a message","सन्देश लेख्नुहोस्","メッセージを書く"],sendBtn:["Send","पठाउने","送信"],np:["Nepal","नेपाल","ネパール"],jp:["Japan","जापान","日本"],reset:["Reset demo","Demo reset गर्ने","デモをリセット"],
 board:["Board","बोर्ड","ボード"],boardT:["Notice board","Notice board","けいじばん"],newPost:["Post something for the girls","छोरीहरूका लागि केही post गर्नुहोस्","こどもたちに投稿する"],thought:["Thought of the day","आजको विचार","今日のことば"],photoDay:["Photo of the day","आजको photo","今日の写真"],drawing:["Drawing","चित्र","おえかき"],draw:["Draw","चित्र बनाउने","絵をかく"],addPhoto:["Photo","Photo","写真"],love:["Lots of love","धेरै धेरै माया","だいすきだよ"],post:["Post","Post गर्ने","投稿する"],posted:["Posted to the board","Board मा post भयो","投稿しました"],clearB:["Clear","मेट्ने","けす"],useDraw:["Use this drawing","यो चित्र राख्ने","この絵をつかう"],writeT:["Write a thought or note...","विचार वा सन्देश लेख्नुहोस्...","ことばを書く..."],idea:["Suggest","सुझाव","おすすめ"],
+gpsWait:["Getting your location...","Location खोज्दै...","位置を確認中…"],noGps:["Location is off, saved without map","Location बन्द छ, map बिना save भयो","位置情報オフ、地図なしで保存"],openMap:["Open in Maps","Map मा हेर्ने","地図で見る"],
+recVoice:["Record voice","आवाज record गर्ने","声を録音する"],recording:["Recording, tap to stop","Record हुँदैछ, रोक्न थिच्नुहोस्","録音中・タップで停止"],voiceAdded:["Play voice","आवाज सुन्ने","声を聞く"],voiceMsg:["Voice message","आवाज सन्देश","ボイスメッセージ"],noMic:["Microphone is not allowed","Microphone खुलेन","マイクが使えません"],noPlay:["Could not play","बजेन","再生できません"],
 dlove:["Daddy loves you","बुबाले तिमीलाई धेरै माया गर्नुहुन्छ","パパはきみがだいすきだよ"],mum:["Mum","आमा","ママ"],who:["Who is using the app?","App कसले चलाउँदै हुनुहुन्छ?","だれが使いますか?"],pin:["Enter PIN","PIN हाल्नुहोस्","PINを入力"],bad:["Wrong PIN","PIN मिलेन","PINがちがいます"],out:["Log out","Log out","ログアウト"],parent:["Parent","अभिभावक","保護者"],child:["Daughter","छोरी","むすめ"],
 demo:["Demo with sample data. Log out and log in as another person to see their side.","Sample data भएको demo हो। Log out गरेर अर्को व्यक्तिको रूपमा login गर्दा उनको side देखिन्छ।","サンプルデータのデモです。ログアウトして別の人でログインすると、その人の画面が見られます。"]};
 const USERS=[{id:"k0",kid:0,pin:"1111"},{id:"k1",kid:1,pin:"2222"},{id:"d",pin:"1234"},{id:"m",pin:"5678"}];
@@ -175,18 +185,18 @@ const THOUGHTS=[["Small steps every day make big dreams come true.","हरे�
 const COLS=["#1c2a4a","#d6336c","#e89b0c","#1f8a5b","#3b5bdb"];
 const DEF=()=>({L:1,posts:[{by:"d",q:2,love:1,tm:"07:00",h:[0,0]},{by:"m",q:1,tm:"06:40",h:[1,0]}],user:null,who:"d",by:[["d",null,null,null],[null,null,"m",null]],role:"kid",kid:0,tab:{kid:"home",dad:"appr"},coins:[22,8],earned:[82,38],streak:[4,2],
  tasks:[[["Homework","गृहकार्य","しゅくだい"],10,"pencil"],[["Read 20 minutes","२० मिनेट पढ्ने","20分読書"],5,"book"],[["Make the bed","ओछ्यान मिलाउने","ベッドを整える"],3,"bed"],[["Help Mum","आमालाई सघाउने","ママのお手伝い"],5,"heart"]],
- st:[[2,1,0,0],[0,0,2,0]],loc:[[1,"10:05"],null],claims:[],goal:[2,1],msgs:[{f:"d",k:0,q:0,tm:"07:30"},{f:"d",k:1,q:0,tm:"07:30"}]});
+ st:[[2,1,0,0],[0,0,2,0]],loc:[[1,"10:05",27.8673,83.5467,25],null],claims:[],goal:[2,1],msgs:[{f:"d",k:0,q:0,tm:"07:30"},{f:"d",k:1,q:0,tm:"07:30"}]});
 let S=DEF(),sheet=null,pin=null,shown={},drawOpen=false,pen=COLS[0],ti=0,draft={x:"",img:null,kind:null,love:false};
-try{const o=JSON.parse(localStorage.getItem("sayurika4"));if(o&&o.tasks)S=o}catch(e){}
+try{const o=JSON.parse(localStorage.getItem("sayurika5"));if(o&&o.tasks)S=o}catch(e){}
 const $=id=>document.getElementById(id),t=k=>T[k][S.L],x=a=>a[S.L],esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const clock=z=>{try{return new Date().toLocaleTimeString("en-GB",{timeZone:z,hour:"2-digit",minute:"2-digit"})}catch(e){return "--:--"}},now=()=>clock("Asia/Kathmandu");
 const kidSeg=()=>S.role=="kid"?"":`<div class="seg" style="width:max-content;margin-bottom:12px">${KIDS.map((n,i)=>`<button data-a="kid" data-v="${i}" aria-pressed="${i==S.kid}">${x(n)}</button>`).join("")}</div>`;
-const mtext=m=>m.q!=null?x((m.f=="k"?QK:QD)[m.q]):esc(m.x);
+const mtext=m=>m.q!=null?x((m.f=="k"?QK:QD)[m.q]):m.x?esc(m.x):m.a?t("voiceMsg"):"";
 const who=m=>m.f=="d"?t("dad"):m.f=="m"?t("mum"):x(KIDS[m.k]);
 const uname=u=>u.kid!=null?x(KIDS[u.kid]):t(u.id=="m"?"mum":"dad");
 const login=()=>`<div class="card"><h2>${t("who")}</h2><div class="users">${USERS.map(u=>`<button class="btn ghost" data-a="user" data-v="${u.id}"><span class="ico">${ic(u.kid!=null?"users":"heart",24)}</span><b>${uname(u)}</b><small class="muted">${t(u.kid!=null?"child":"parent")} · PIN ${u.pin}</small></button>`).join("")}</div></div>`;
 const pinSheet=()=>{if(!pin)return "";const u=USERS.find(u=>u.id==pin.id);return `<div class="veil" data-a="close"><div class="sheet" data-a="stay"><h2>${uname(u)}</h2><span class="muted">${t("pin")} · Demo PIN ${u.pin}</span><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<pin.v.length?"on":""}"></i>`).join("")}</div><div class="keys">${[1,2,3,4,5,6,7,8,9,"",0,"x"].map(n=>n===""?"<span></span>":`<button class="btn ghost" data-a="key" data-v="${n}" aria-label="${n=="x"?"Delete":n}">${n=="x"?ic("x",20):n}</button>`).join("")}</div></div></div>`};
-const thread=me=>{const a=S.msgs.filter(m=>m.k==S.kid);return `<div class="thread">${a.length?a.map(m=>`<div class="bub ${m.f==me?"me":""}">${mtext(m)}<small>${who(m)} · ${m.tm}</small></div>`).join(""):`<p class="muted">${t("none")}</p>`}</div>`};
+const thread=me=>{const a=S.msgs.filter(m=>m.k==S.kid);return `<div class="thread">${a.length?a.map(m=>`<div class="bub ${m.f==me?"me":""}">${m.a?`<button class="vb" data-a="play" data-v="m${S.msgs.indexOf(m)}" aria-label="${t("voiceMsg")}">${ic("play",18)}</button>`:""}${mtext(m)}<small>${who(m)} · ${m.tm}</small></div>`).join(""):`<p class="muted">${t("none")}</p>`}</div>`};
 const quick=(arr,a)=>`<div class="quick">${arr.map((q,i)=>`<button class="btn ghost" data-a="${a}" data-v="${i}">${x(q)}</button>`).join("")}</div>`;
 const bar=(v,m)=>`<div class="bar"><i style="width:${Math.min(100,Math.round(v/m*100))}%"></i></div>`;
 const ptext=p=>p.q!=null?x(THOUGHTS[p.q]):esc(p.x||"");
@@ -199,27 +209,43 @@ function initDraw(){const c=$("cv"),g=c.getContext("2d");g.fillStyle="#fff";g.fi
  const pos=e=>{const r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return[(p.clientX-r.left)*c.width/r.width,(p.clientY-r.top)*c.height/r.height]};
  const dn=e=>{e.preventDefault();on=true;const p=pos(e);g.strokeStyle=pen;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]+.1,p[1]+.1);g.stroke()},mv=e=>{if(!on)return;e.preventDefault();const p=pos(e);g.lineTo(p[0],p[1]);g.stroke()},up=()=>{on=false};
  if(window.PointerEvent){c.onpointerdown=dn;c.onpointermove=mv;c.onpointerup=c.onpointerleave=up}else{c.ontouchstart=dn;c.ontouchmove=mv;c.ontouchend=up;c.onmousedown=dn;c.onmousemove=mv;c.onmouseup=up}}
+// Voice: record with the microphone; tasks without a recording are read aloud by the phone's voice
+let voice={},mr=null,recT=null,recS=0,recTimer=null,au=null;
+const recInner=tg=>mr&&recT==tg?`<button class="btn no wide recon" data-a="recstop">${ic("stop",18)} ${t("recording")} · ${recS}s</button>`
+ :voice[tg]?`<div class="acts"><button class="btn ghost" style="flex:1" data-a="play" data-v="d${tg}">${ic("play",18)} ${t("voiceAdded")}</button>${tg=="msg"?`<button class="btn pk" data-a="sendvoice">${t("sendBtn")}</button>`:""}<button class="btn ghost sq" data-a="recdel" data-v="${tg}" aria-label="Delete">${ic("x",18)}</button></div>`
+ :`<button class="btn ghost wide" data-a="rec" data-v="${tg}">${ic("mic",20)} ${t("recVoice")}</button>`;
+const recUI=tg=>`<div id="rec-${tg}">${recInner(tg)}</div>`;
+const refreshRec=tg=>{const e=$("rec-"+tg);if(e)e.innerHTML=recInner(tg)};
+async function startRec(tg){if(mr)return;try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[],m=new MediaRecorder(st);
+ m.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+ m.onstop=()=>{st.getTracks().forEach(k=>k.stop());const g=recT,fr=new FileReader();fr.onload=()=>{voice[g]=fr.result;mr=null;recT=null;refreshRec(g)};fr.readAsDataURL(new Blob(ch,{type:m.mimeType||"audio/mp4"}))};
+ mr=m;recT=tg;recS=0;m.start();refreshRec(tg);recTimer=setInterval(()=>{recS++;if(recS>=30)stopRec();else refreshRec(tg)},1000)}catch(e){mr=null;toast(t("noMic"))}}
+function stopRec(){clearInterval(recTimer);if(mr&&mr.state!="inactive")mr.stop()}
+function play(src,txt){try{speechSynthesis.cancel()}catch(e){}if(au){au.pause();au=null}
+ if(src){au=new Audio(src);au.play().catch(()=>toast(t("noPlay")));return}
+ if(!txt||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(txt);u.lang=["en-US","hi-IN","ja-JP"][S.L];u.rate=.9;speechSynthesis.speak(u)}
+const mapUI=l=>l&&l[2]!=null?`<div class="map"><iframe loading="lazy" title="Map" src="https://www.openstreetmap.org/export/embed.html?bbox=${l[3]-.006},${l[2]-.004},${l[3]+.006},${l[2]+.004}&layer=mapnik&marker=${l[2]},${l[3]}"></iframe><a class="btn ghost wide" style="margin-bottom:10px" href="https://maps.apple.com/?ll=${l[2]},${l[3]}&q=${encodeURIComponent(x(PLACES[l[0]][0]))}" target="_blank" rel="noopener">${ic("pin",18)} ${t("openMap")} · ±${l[4]}m</a></div>`:"";
 const V={
 board(){return (S.role=="dad"?composer():"")+(S.posts.length?S.posts.map(postCard).join(""):`<div class="card muted">${t("none")}</div>`)},
 home(){const k=S.kid,lv=Math.floor(S.earned[k]/30)+1,m=S.msgs.filter(m=>m.k==k&&m.f!="k").pop();
  return kidSeg()+`<div class="hero"><small>${t("hello")}, ${x(KIDS[k])}</small><div class="big"><span data-count="${S.coins[k]}"></span> <em>${t("coins")}</em></div><div class="chips"><span>${ic("flame",15)}${S.streak[k]} ${t("streak")}</span><span>${ic("star",15)}${t("level")} ${lv}</span></div>${bar(S.earned[k]%30,30)}</div>`+
  (m?`<div class="card row" style="border-top:1px solid var(--line)"><span class="ico">${ic("chat")}</span><span class="grow">${mtext(m)}<small>${who(m)} · ${m.tm}</small></span></div>`:"")+
- teaser()+`<div class="card"><h2>${t("today")}</h2>${S.tasks.map(([n,c,i],j)=>{const s=S.st[k][j];return `<div class="row"><span class="ico">${ic(i)}</span><span class="grow">${esc(x(n))}<small class="coin">+${c} ${t("coins")}${s==2&&S.by[k][j]?" · "+t(S.by[k][j]=="m"?"mum":"dad"):""}</small></span>${s==1?`<span class="pill">${t("wait")}</span>`:s==2?`<span class="pill ok">${t("ok")}</span>`:`<button class="btn ${s==3?"no":""}" data-a="done" data-v="${j}">${s==3?t("redo"):t("done")}</button>`}</div>`}).join("")}</div>`},
+ teaser()+`<div class="card"><h2>${t("today")}</h2>${S.tasks.map(([n,c,i],j)=>{const s=S.st[k][j];return `<div class="row"><button class="play" data-a="play" data-v="t${j}" aria-label="${t("voiceAdded")}">${ic("play",20)}</button><span class="grow">${esc(x(n))}<small class="coin">+${c} ${t("coins")}${s==2&&S.by[k][j]?" · "+t(S.by[k][j]=="m"?"mum":"dad"):""}</small></span>${s==1?`<span class="pill">${t("wait")}</span>`:s==2?`<span class="pill ok">${t("ok")}</span>`:`<button class="btn ${s==3?"no":""}" data-a="done" data-v="${j}">${s==3?t("redo"):t("done")}</button>`}</div>`}).join("")}</div>`},
 shop(){const k=S.kid,g=S.goal[k],mine=S.claims.filter(c=>c.k==k);
  if(S.role=="dad"){return `<div class="card"><h2>${t("claims")}</h2>${S.claims.length?S.claims.map((c,i)=>`<div class="row"><span class="ico">${ic(SHOP[c.i][2])}</span><span class="grow">${x(SHOP[c.i][0])}<small>${x(KIDS[c.k])} · ${c.tm}</small></span>${c.g?`<span class="pill ok">${t("given")}</span>`:`<button class="btn" data-a="given" data-v="${i}">${t("markGiven")}</button>`}</div>`).join(""):`<p class="muted">${t("none")}</p>`}</div><div class="card"><h2>${t("list")}</h2>${SHOP.map(([n,c,i])=>`<div class="row"><span class="ico">${ic(i)}</span><span class="grow">${x(n)}</span><span class="coin">${c} ${t("coins")}</span></div>`).join("")}</div>`}
  return kidSeg()+`<div class="hero"><small>${t("goal")}</small><div style="font:700 22px/1.3 var(--display)">${x(SHOP[g][0])}</div><div class="chips"><span><b data-count="${S.coins[k]}"></b>&nbsp;/ ${SHOP[g][1]} ${t("coins")}</span></div>${bar(S.coins[k],SHOP[g][1])}</div>`+
  `<div class="card"><h2>${t("shop")}</h2>${SHOP.map(([n,c,i],j)=>`<div class="row"><span class="ico">${ic(i)}</span><span class="grow">${x(n)}<small class="coin">${c} ${t("coins")}</small>${bar(S.coins[k],c)}</span><button class="btn ghost sq" data-a="goal" data-v="${j}" aria-label="${t("goal")}" aria-pressed="${g==j}" style="${g==j?"color:var(--gold);border-color:var(--gold)":""}">${ic("star",18)}</button><button class="btn" data-a="buy" data-v="${j}" ${S.coins[k]<c?"disabled":""}>${t("get")}</button></div>`).join("")}</div>`+
  `<div class="card"><h2>${t("mine")}</h2>${mine.length?mine.map(c=>`<div class="row"><span class="grow">${x(SHOP[c.i][0])}<small>${c.tm}</small></span><span class="pill ${c.g?"ok":""}">${c.g?t("given"):t("soon")}</span></div>`).join(""):`<p class="muted">${t("none")}</p>`}</div>`},
-msg(){const d=S.role=="dad";return kidSeg()+thread(d?S.who:"k")+`<div class="card">${quick(d?QD:QK,"q")}${d?`<div class="form"><input id="mi" maxlength="120" placeholder="${t("write")}" aria-label="${t("write")}"><button class="btn pk" data-a="say">${t("sendBtn")}</button></div>`:""}</div>`},
+msg(){const d=S.role=="dad";return kidSeg()+thread(d?S.who:"k")+`<div class="card">${recUI("msg")}<div style="height:10px"></div>${quick(d?QD:QK,"q")}${d?`<div class="form"><input id="mi" maxlength="120" placeholder="${t("write")}" aria-label="${t("write")}"><button class="btn pk" data-a="say">${t("sendBtn")}</button></div>`:""}</div>`},
 me(){const k=S.kid,l=S.loc[k],lv=Math.floor(S.earned[k]/30)+1;
- return kidSeg()+`<div class="card"><h2>${t("where")}</h2><div class="places">${PLACES.map(([n,i],j)=>`<button class="btn ${l&&l[0]==j?"pk":"ghost"}" data-a="loc" data-v="${j}">${ic(i,26)}${x(n)}</button>`).join("")}</div><p class="muted" style="margin:8px 0 0">${l?t("last")+": "+x(PLACES[l[0]][0])+" · "+l[1]:t("noCheck")}</p></div>`+
+ return kidSeg()+`<div class="card"><h2>${t("where")}</h2><div class="places">${PLACES.map(([n,i],j)=>`<button class="btn ${l&&l[0]==j?"pk":"ghost"}" data-a="loc" data-v="${j}">${ic(i,26)}${x(n)}</button>`).join("")}</div><p class="muted" style="margin:8px 0 0">${l?t("last")+": "+x(PLACES[l[0]][0])+" · "+l[1]+(l[2]!=null?" · GPS ±"+l[4]+"m":""):t("noCheck")}</p></div>`+
  `<div class="card"><h2>${ic("star",18)} ${t("level")} ${lv}</h2>${bar(S.earned[k]%30,30)}<p class="muted" style="margin:6px 0 0">${S.earned[k]%30} / 30 · ${ic("flame",14)} ${S.streak[k]} ${t("streak")}</p></div>`},
 appr(){const p=pend();
  return `<div class="hero d"><small>${t("toApprove")}</small><div class="big">${p.length}</div><div class="clocks"><div><small>${t("jp")}</small><b data-z="Asia/Tokyo">${clock("Asia/Tokyo")}</b></div><div><small>${t("np")}</small><b data-z="Asia/Kathmandu">${now()}</b></div></div></div>`+
  (p.length?p.map(([k,i])=>`<div class="card"><div class="row"><span class="thumb">${ic("cam",24)}</span><span class="grow"><b>${esc(x(S.tasks[i][0]))}</b><small>${x(KIDS[k])} · ${t("photo")}</small><span class="coin">+${S.tasks[i][1]} ${t("coins")}</span></span></div><div class="acts"><button class="btn" style="flex:2" data-a="ok" data-v="${k},${i}">${ic("check",18)}${t("approve")}</button><button class="btn no" style="flex:1" data-a="no" data-v="${k},${i}">${t("reject")}</button></div></div>`).join(""):`<div class="card" style="text-align:center;color:var(--ok)">${ic("check",34)}<div>${t("clear")}</div></div>`)},
 kids(){return KIDS.map((n,k)=>{const l=S.loc[k],w=WEEK[k].concat(S.st[k].filter(s=>s==2).length);
- return `<div class="card"><div class="row"><span class="ico">${ic("users")}</span><span class="grow"><b>${x(n)}</b><small>${ic("pin",13)} ${l?x(PLACES[l[0]][0])+" · "+l[1]:t("noCheck")}</small></span><span style="text-align:right"><span class="coin" style="font-size:20px">${S.coins[k]}</span><small class="muted">${t("coins")}</small></span></div><small class="muted">${t("week")} · ${ic("flame",13)} ${S.streak[k]} ${t("streak")}</small><div class="bars">${w.map(v=>`<i style="height:${v/5*100}%"></i>`).join("")}</div><button class="btn ghost wide" style="margin-top:10px" data-a="bonus" data-v="${k}">${ic("plus",16)}${t("bonus")}</button></div>`}).join("")+
- `<div class="card"><h2>${t("addTask")}</h2><div class="form"><input id="tn" maxlength="30" placeholder="${t("taskName")}" aria-label="${t("taskName")}"><input id="tc" class="n" type="number" min="1" max="50" value="5" aria-label="${t("coins")}"><button class="btn" data-a="addtask">${t("add")}</button></div></div>`}};
+ return `<div class="card"><div class="row"><span class="ico">${ic("users")}</span><span class="grow"><b>${x(n)}</b><small>${ic("pin",13)} ${l?x(PLACES[l[0]][0])+" · "+l[1]:t("noCheck")}</small></span><span style="text-align:right"><span class="coin" style="font-size:20px">${S.coins[k]}</span><small class="muted">${t("coins")}</small></span></div>${mapUI(l)}<small class="muted">${t("week")} · ${ic("flame",13)} ${S.streak[k]} ${t("streak")}</small><div class="bars">${w.map(v=>`<i style="height:${v/5*100}%"></i>`).join("")}</div><button class="btn ghost wide" style="margin-top:10px" data-a="bonus" data-v="${k}">${ic("plus",16)}${t("bonus")}</button></div>`}).join("")+
+ `<div class="card"><h2>${t("addTask")}</h2><div class="form"><input id="tn" maxlength="30" placeholder="${t("taskName")}" aria-label="${t("taskName")}"><input id="tc" class="n" type="number" min="1" max="50" value="5" aria-label="${t("coins")}"></div><div style="margin-top:8px">${recUI("task")}</div><button class="btn pk wide" style="margin-top:8px" data-a="addtask">${t("add")}</button></div>`}};
 const pend=()=>{const p=[];S.st.forEach((a,k)=>a.forEach((s,i)=>s==1&&p.push([k,i])));return p};
 function render(nav){
  const kid=S.role=="kid",tab=S.tab[S.role];
@@ -236,7 +262,7 @@ function render(nav){
   let s=null;const step=ts=>{s=s||ts;const p=Math.min(1,(ts-s)/500);el.textContent=Math.round(from+(to-from)*p);p<1&&requestAnimationFrame(step)};requestAnimationFrame(step)});
  $("note").textContent=t("demo");$("reset").textContent=t("reset");
  if(drawOpen){$("sheet").innerHTML=drawSheet();initDraw()}else $("sheet").innerHTML=sheet?`<div class="veil" data-a="close"><div class="sheet" data-a="stay"><h2>${esc(x(S.tasks[sheet.i][0]))}</h2><span class="muted">${t("proof")}</span><button class="shot ${sheet.p?"on":""}" data-a="snap"><span>${ic(sheet.p?"check":"cam",34)}<br>${sheet.p?t("snapped"):t("snap")}</span></button><button class="btn pk wide" data-a="send">${t("send")}</button></div></div>`:"";
- try{localStorage.setItem("sayurika4",JSON.stringify(S))}catch(e){}
+ try{localStorage.setItem("sayurika5",JSON.stringify(S))}catch(e){}
  still();
 }
 // replay the sheet's slide-up only when it first opens, not on every tap inside it
@@ -247,11 +273,15 @@ const say=(f,q,xv)=>S.msgs.push({f:f,k:S.kid,q:q,x:xv,tm:now()});
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,k=S.kid;let nav=false;const bx=$("bx");if(bx)draft.x=bx.value;
  if(a=="stay")return;
+ if(a=="play"){const r=v.slice(1);if(v[0]=="t")play(S.tasks[+r][3],x(S.tasks[+r][0]));else if(v[0]=="d")play(voice[r]);else play(S.msgs[+r].a);return}
+ if(a=="rec"){startRec(v);return}
+ if(a=="recstop"){stopRec();return}
+ if(a=="recdel"){delete voice[v];refreshRec(v);return}
  if(a=="lang")S.L=+v;
  else if(a=="user")pin={id:v,v:""};
  else if(a=="key"){if(v=="x")pin.v=pin.v.slice(0,-1);else pin.v+=v;
   if(pin.v.length==4){const u=USERS.find(u=>u.id==pin.id);if(pin.v==u.pin){S.user=u.id;if(u.kid!=null){S.role="kid";S.kid=u.kid}else{S.role="dad";S.who=u.id}pin=null;nav=true}else{pin.v="";toast(t("bad"))}}}
- else if(a=="out"){S.user=null;try{localStorage.setItem("sayurika4",JSON.stringify(S))}catch(e){}nav=true}
+ else if(a=="out"){S.user=null;try{localStorage.setItem("sayurika5",JSON.stringify(S))}catch(e){}nav=true}
  else if(a=="kid"){S.kid=+v;nav=true}
  else if(a=="tab"){S.tab[S.role]=v;nav=true}
  else if(a=="done")sheet={i:+v,p:false};
@@ -270,13 +300,16 @@ document.addEventListener("click",e=>{
  else if(a=="send"){S.st[k][sheet.i]=1;sheet=null;toast(t("sent"))}
  else if(a=="buy"){const c=SHOP[+v][1];if(S.coins[k]>=c){S.coins[k]-=c;S.claims.unshift({k:k,i:+v,tm:now(),g:0});toast(t("got"));burst()}}
  else if(a=="goal")S.goal[k]=+v;
- else if(a=="loc"){S.loc[k]=[+v,now()];toast(t("told")+" "+x(PLACES[+v][0]))}
+ else if(a=="loc"){const e=[+v,now()];S.loc[k]=e;toast(t("gpsWait"));
+  const ok=()=>{toast(t("told")+" "+x(PLACES[+v][0]));render()};
+  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(g=>{e[2]=+g.coords.latitude.toFixed(5);e[3]=+g.coords.longitude.toFixed(5);e[4]=Math.round(g.coords.accuracy);ok()},()=>{toast(t("noGps"));render()},{enableHighAccuracy:true,timeout:15000,maximumAge:0});else ok()}
  else if(a=="ok"||a=="no"){const p=v.split(",").map(Number),c=S.tasks[p[1]][1];if(a=="ok"){S.st[p[0]][p[1]]=2;S.by[p[0]][p[1]]=S.who;S.coins[p[0]]+=c;S.earned[p[0]]+=c;toast(x(KIDS[p[0]])+" +"+c+" "+t("coins"));burst()}else S.st[p[0]][p[1]]=3}
  else if(a=="bonus"){S.coins[+v]+=5;S.earned[+v]+=5;toast(x(KIDS[+v])+" +5 "+t("coins"));burst()}
  else if(a=="given")S.claims[+v].g=1;
  else if(a=="q"){say(S.role=="dad"?S.who:"k",+v);toast(t("sendBtn")+" ✓")}
+ else if(a=="sendvoice"){if(!voice.msg)return;S.msgs.push({f:S.role=="dad"?S.who:"k",k:k,a:voice.msg,tm:now()});delete voice.msg;toast(t("sent"))}
  else if(a=="say"){const s=$("mi").value.trim();if(!s)return;say(S.who,null,s)}
- else if(a=="addtask"){const s=$("tn").value.trim(),c=Math.max(1,Math.min(50,+$("tc").value||5));if(!s)return;S.tasks.push([[s,s,s],c,"star"]);S.st.forEach(r=>r.push(0));S.by.forEach(r=>r.push(null));toast(t("added"))}
+ else if(a=="addtask"){const s=$("tn").value.trim(),c=Math.max(1,Math.min(50,+$("tc").value||5));if(!s)return;S.tasks.push([[s,s,s],c,"star",voice.task||null]);delete voice.task;S.st.forEach(r=>r.push(0));S.by.forEach(r=>r.push(null));toast(t("added"))}
  else if(a=="reset"){S=DEF();shown={};nav=true}
  else return;
  render(nav);
